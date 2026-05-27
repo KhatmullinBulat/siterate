@@ -9,7 +9,7 @@ const router = useRouter()
 const authStore = useAuthStore()
 
 const formState = reactive({
-  username: '',
+  email: '',
   password: '',
   confirmPassword: '',
   agreement: false,
@@ -28,10 +28,14 @@ const validateConfirmPassword = async (_rule: unknown, value: string) => {
 }
 
 const rules = {
-  username: [
+  email: [
     {
       required: true,
-      message: 'Введите username',
+      message: 'Введите email',
+    },
+    {
+      type: 'email' as const,
+      message: 'Введите корректный email',
     },
   ],
   password: [
@@ -92,13 +96,13 @@ const handleSubmit = async () => {
         @finish="handleSubmit"
       >
         <FormItem
-          label="Username"
-          name="username"
+          label="Email"
+          name="email"
         >
           <Input
-            v-model:value="formState.username"
+            v-model:value="formState.email"
             size="large"
-            placeholder="Придумайте username"
+            placeholder="name@example.com"
           />
         </FormItem>
 

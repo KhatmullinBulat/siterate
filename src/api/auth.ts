@@ -3,7 +3,7 @@ import { apiFetch } from '@/src/api/client'
 export interface AuthUser {
   id?: number | string
   name?: string
-  username?: string
+  email?: string
 }
 
 export interface AuthResponse {
@@ -20,13 +20,13 @@ export interface LoginPayload {
 }
 
 export interface RegisterPayload {
-  username: string
+  email: string
   password: string
   confirmPassword: string
 }
 
 export interface ForgotPasswordPayload {
-  username: string
+  email: string
 }
 
 export interface ResetPasswordPayload {
@@ -58,7 +58,7 @@ export const authApi = {
     return apiFetch<void>('/auth/forgot-password', {
       method: 'POST',
       body: {
-        username: payload.username,
+        email: payload.email,
       },
     })
   },
@@ -78,8 +78,9 @@ export const authApi = {
     return apiFetch<AuthResponse | null>('/auth/register', {
       method: 'POST',
       body: {
-        email: payload.username,
+        email: payload.email,
         password: payload.password,
+        password_confirmation: payload.confirmPassword,
       },
     })
   },

@@ -8,14 +8,18 @@ import { useAuthStore } from '@/src/stores/auth'
 const authStore = useAuthStore()
 
 const formState = reactive({
-  username: '',
+  email: '',
 })
 
 const rules = {
-  username: [
+  email: [
     {
       required: true,
-      message: 'Введите username',
+      message: 'Введите email',
+    },
+    {
+      type: 'email' as const,
+      message: 'Введите корректный email',
     },
   ],
 }
@@ -23,9 +27,9 @@ const rules = {
 const handleSubmit = async () => {
   try {
     await authStore.forgotPassword(formState)
-    message.success('Запрос на восстановление отправлен')
+    message.success('Ссылка для восстановления отправлена')
   } catch {
-    message.error(authStore.error ?? 'Не удалось отправить запрос')
+    message.error(authStore.error ?? 'Не удалось отправить ссылку')
   }
 }
 </script>
@@ -38,7 +42,7 @@ const handleSubmit = async () => {
           Восстановление пароля
         </h2>
         <p class="mt-2 text-slate-500">
-          Укажите username аккаунта.
+          Укажите email, привязанный к аккаунту.
         </p>
       </div>
 
@@ -49,13 +53,13 @@ const handleSubmit = async () => {
         @finish="handleSubmit"
       >
         <FormItem
-          label="Username"
-          name="username"
+          label="Email"
+          name="email"
         >
           <Input
-            v-model:value="formState.username"
+            v-model:value="formState.email"
             size="large"
-            placeholder="Введите username"
+            placeholder="name@example.com"
           />
         </FormItem>
 
@@ -66,7 +70,7 @@ const handleSubmit = async () => {
           block
           :loading="authStore.isLoading"
         >
-          Продолжить
+          Отправить ссылку
         </Button>
       </Form>
 

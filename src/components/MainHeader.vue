@@ -9,7 +9,7 @@ import { useAuthStore } from '@/src/stores/auth'
 const searchValue = ref('')
 const authStore = useAuthStore()
 
-const displayName = computed(() => authStore.user?.username ?? authStore.user?.name ?? 'User')
+const displayName = computed(() => authStore.user?.name ?? authStore.user?.email ?? 'User')
 const userInitial = computed(() => displayName.value.slice(0, 1).toUpperCase())
 
 const handleLogout = async () => {

@@ -18,7 +18,11 @@ const rules = {
   username: [
     {
       required: true,
-      message: 'Введите username',
+      message: 'Введите email',
+    },
+    {
+      type: 'email' as const,
+      message: 'Введите корректный email',
     },
   ],
   password: [
@@ -59,13 +63,13 @@ const handleSubmit = async () => {
         @finish="handleSubmit"
       >
         <FormItem
-          label="Username"
-          name="username"
+          label="Email"
+          name="email"
         >
           <Input
             v-model:value="formState.username"
             size="large"
-            placeholder="Введите username"
+            placeholder="name@example.com"
           />
         </FormItem>
 
