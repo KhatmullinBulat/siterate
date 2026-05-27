@@ -6,6 +6,7 @@ import LoginView from '@/src/views/auth/LoginView.vue'
 import RegisterView from '@/src/views/auth/RegisterView.vue'
 import ResetPasswordView from '@/src/views/auth/ResetPasswordView.vue'
 import ContactsView from '@/src/views/ContactsView.vue'
+import CreateSiteView from '@/src/views/CreateSiteView.vue'
 import HomeView from '@/src/views/HomeView.vue'
 import SiteDetailView from '@/src/views/SiteDetailView.vue'
 
@@ -56,6 +57,11 @@ const routes: RouteRecordRaw[] = [
     meta: {
       layout: 'auth',
     },
+  },
+  {
+    path: '/sites/create',
+    name: 'site-create',
+    component: CreateSiteView,
   },
   {
     path: '/sites/:slug',

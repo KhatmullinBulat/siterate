@@ -10,6 +10,11 @@ import {
   type ResetPasswordPayload,
 } from '@/src/api/auth'
 import { getApiErrorMessage, getStoredAuthToken, setStoredAuthToken } from '@/src/api/client'
+import { usersApi } from '@/src/api/users'
+
+interface FetchCurrentUserOptions {
+  silent?: boolean
+}
 
 interface AuthState {
   user: AuthUser | null
@@ -42,6 +47,13 @@ export const useAuthStore = defineStore('auth', {
 
   getters: {
     isAuthenticated: (state) => state.isSessionActive || Boolean(state.user || state.accessToken),
+    userDisplayName: (state) => {
+      if (state.user?.email) {
+        return state.user.email.split('@')[0]
+      }
+
+      return state.user?.username ?? state.user?.name ?? 'User'
+    },
   },
 
   actions: {
@@ -72,6 +84,8 @@ export const useAuthStore = defineStore('auth', {
       const response = await this.runAuthRequest(() => authApi.login(payload))
 
       this.setAuthResponse(response)
+      await this.fetchCurrentUser()
+
       return response
     },
 
@@ -80,6 +94,7 @@ export const useAuthStore = defineStore('auth', {
 
       if (response?.user || extractToken(response)) {
         this.setAuthResponse(response)
+        await this.fetchCurrentUser()
       }
 
       return response
@@ -102,6 +117,38 @@ export const useAuthStore = defineStore('auth', {
 
     async resetPassword(payload: ResetPasswordPayload) {
       return this.runAuthRequest(() => authApi.resetPassword(payload))
+    },
+
+    async fetchCurrentUser(options: FetchCurrentUserOptions = {}) {
+      if (!options.silent) {
+        this.isLoading = true
+        this.error = null
+      }
+
+      try {
+        const user = await usersApi.me()
+
+        this.user = user
+        this.isSessionActive = true
+
+        return user
+      } catch (error) {
+        this.user = null
+        this.isSessionActive = false
+        this.accessToken = null
+        setStoredAuthToken(null)
+
+        if (!options.silent) {
+          this.error = getApiErrorMessage(error)
+          throw error
+        }
+
+        return null
+      } finally {
+        if (!options.silent) {
+          this.isLoading = false
+        }
+      }
     },
   },
 })

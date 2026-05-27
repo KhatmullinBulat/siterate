@@ -1,9 +1,10 @@
 import { apiFetch } from '@/src/api/client'
+import type { CurrentUser } from '@/src/api/users'
 
-export interface AuthUser {
-  id?: number | string
+export interface AuthUser extends Omit<Partial<CurrentUser>, 'id'> {
+  id?: CurrentUser['id'] | number
   name?: string
-  email?: string
+  username?: string
 }
 
 export interface AuthResponse {

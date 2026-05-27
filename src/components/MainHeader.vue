@@ -9,7 +9,7 @@ import { useAuthStore } from '@/src/stores/auth'
 const searchValue = ref('')
 const authStore = useAuthStore()
 
-const displayName = computed(() => authStore.user?.name ?? authStore.user?.email ?? 'User')
+const displayName = computed(() => authStore.userDisplayName)
 const userInitial = computed(() => displayName.value.slice(0, 1).toUpperCase())
 
 const handleLogout = async () => {
@@ -42,30 +42,32 @@ const handleLogout = async () => {
         size="large"
       />
 
-      <Button
-        type="primary"
-        size="large"
-      >
-        <div class="flex items-center gap-2">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="21px"
-            height="21px"
-            viewBox="0 0 20 20"
-            fill="none"
-          >
-            <path
-              d="M5 11C4.44772 11 4 10.5523 4 10C4 9.44772 4.44772 9 5 9H15C15.5523 9 16 9.44772 16 10C16 10.5523 15.5523 11 15 11H5Z"
-              fill="#fff"
-            />
-            <path
-              d="M9 5C9 4.44772 9.44772 4 10 4C10.5523 4 11 4.44772 11 5V15C11 15.5523 10.5523 16 10 16C9.44772 16 9 15.5523 9 15V5Z"
-              fill="#fff"
-            />
-          </svg>
-          Добавить сайт
-        </div>
-      </Button>
+      <RouterLink to="/sites/create">
+        <Button
+          type="primary"
+          size="large"
+        >
+          <div class="flex items-center gap-2">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="21px"
+              height="21px"
+              viewBox="0 0 20 20"
+              fill="none"
+            >
+              <path
+                d="M5 11C4.44772 11 4 10.5523 4 10C4 9.44772 4.44772 9 5 9H15C15.5523 9 16 9.44772 16 10C16 10.5523 15.5523 11 15 11H5Z"
+                fill="#fff"
+              />
+              <path
+                d="M9 5C9 4.44772 9.44772 4 10 4C10.5523 4 11 4.44772 11 5V15C11 15.5523 10.5523 16 10 16C9.44772 16 9 15.5523 9 15V5Z"
+                fill="#fff"
+              />
+            </svg>
+            Добавить сайт
+          </div>
+        </Button>
+      </RouterLink>
     </div>
 
     <div

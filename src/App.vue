@@ -41,7 +41,7 @@ const selectedMenuKeys = computed(() => {
 
     <Layout
       v-else
-      class="h-dvh max-w-[1480px] mx-auto"
+      class="h-dvh max-w-[1480px] mx-auto px-3"
     >
       <MainHeader />
 
