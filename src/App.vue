@@ -23,6 +23,10 @@ const antTheme: ThemeConfig = {
 const isAuthLayout = computed(() => route.meta.layout === 'auth')
 
 const selectedMenuKeys = computed(() => {
+  if (route.path.startsWith('/users')) {
+    return ['/users']
+  }
+
   if (route.path.startsWith('/about')) {
     return ['/about']
   }
@@ -70,6 +74,11 @@ const selectedMenuKeys = computed(() => {
             <MenuItem key="/contacts">
               <RouterLink to="/contacts">
                 Контакты
+              </RouterLink>
+            </MenuItem>
+            <MenuItem key="/users">
+              <RouterLink to="/users">
+                Пользователи
               </RouterLink>
             </MenuItem>
           </Menu>

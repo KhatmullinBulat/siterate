@@ -10,6 +10,7 @@ import {
   type ResetPasswordPayload,
 } from '@/src/api/auth'
 import { getApiErrorMessage, getStoredAuthToken, setStoredAuthToken } from '@/src/api/client'
+import { emailApi } from '@/src/api/email'
 import { usersApi } from '@/src/api/users'
 
 interface FetchCurrentUserOptions {
@@ -30,6 +31,14 @@ const extractToken = (response: AuthResponse | null) => {
   }
 
   return response.accessToken ?? response.access_token ?? response.token ?? null
+}
+
+const sendRegistrationEmail = async (emailTo: string) => {
+  await emailApi.sendTestEmail({
+    email_to: emailTo,
+    subject: 'Создан новый пользователь',
+    body: 'Добро пожаловать в SiteRate! Ваш аккаунт успешно создан, теперь можно добавлять сайты и пользоваться каталогом.',
+  })
 }
 
 export const useAuthStore = defineStore('auth', {
@@ -96,6 +105,10 @@ export const useAuthStore = defineStore('auth', {
         this.setAuthResponse(response)
         await this.fetchCurrentUser()
       }
+
+      const emailTo = this.user?.email ?? response?.user?.email ?? payload.email
+
+      void sendRegistrationEmail(emailTo).catch(() => undefined)
 
       return response
     },

@@ -9,6 +9,7 @@ import ContactsView from '@/src/views/ContactsView.vue'
 import CreateSiteView from '@/src/views/CreateSiteView.vue'
 import HomeView from '@/src/views/HomeView.vue'
 import SiteDetailView from '@/src/views/SiteDetailView.vue'
+import UsersView from '@/src/views/UsersView.vue'
 
 const routes: RouteRecordRaw[] = [
   {
@@ -25,6 +26,11 @@ const routes: RouteRecordRaw[] = [
     path: '/contacts',
     name: 'contacts',
     component: ContactsView,
+  },
+  {
+    path: '/users',
+    name: 'users',
+    component: UsersView,
   },
   {
     path: '/login',

@@ -14,4 +14,16 @@ export const usersApi = {
       method: 'GET',
     })
   },
+
+  list() {
+    return apiFetch<CurrentUser[]>('/api/v1/user', {
+      method: 'GET',
+    })
+  },
+
+  delete(id: string) {
+    return apiFetch<void>(`/users/${id}`, {
+      method: 'DELETE',
+    })
+  },
 }
